@@ -2,7 +2,7 @@ window.tuneLibrary = [];
 window.currentOctave = 0;
 window.currentTranspose = 0;
 
-// --- D-fujara (Vladiswar Nadishanan futujara, kolmen sormiaukon versio) ---
+// --- Fujara (Vladiswar Nadishanan futujara, kolmen sormiaukon versio) ---
 // Perusasteikko on D-duuri kahdessa oktaavissa:
 //   D E F# G A B c# d e f# g a b c# d'
 // Askel (step) 0 = D (ABC-nuoteissa D), 12 = d ja 24 = d'.
@@ -10,11 +10,13 @@ window.currentTranspose = 0;
 // Sormitukset perustuvat Clint Gossin G-fujarakaavioon
 // (Pavol Smutney- ja Dusan Holik -versiot, fujara.sk), transponoituna D:hen.
 // Nadishanan omaa kaaviota ei ole julkaistu verkossa.
-// Myöhemmin muita sävellajeja lisättäessä perussävel ja nimi vaihdetaan
-// näistä kahdesta vakiosta; asteikon askeleet, sormitukset ja
-// transponointikohteet on määritelty suhteessa perussäveleen.
+// Asteikon askeleet, sormitukset ja transponointikohteet on määritelty
+// suhteessa perussäveleen, joten sävellajin vaihto onnistuu vaihtamalla
+// FUJARA_KEY_NAME ja FUJARA_BASE_PITCH (ks. setFujaraKey).
+// Valittavat sävellajit (Nadishanan futujaran putket). Oletus on D.
+var FUJARA_KEYS = { 'C': 0, 'D': 2, 'G': 7, 'A': 9 };
 var FUJARA_KEY_NAME = 'D';
-var FUJARA_BASE_PITCH = 2; // D = 2 puolisävelaskelta C:stä
+var FUJARA_BASE_PITCH = FUJARA_KEYS[FUJARA_KEY_NAME];
 var fujaraScaleSteps = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23, 24];
 // Sormitus ylhäältä alas: ● = aukko kiinni, ○ = aukko auki,
 // ◐ = puolipeitto (half-holing). Nuottien alla pallot näytetään
@@ -171,8 +173,9 @@ var translations = {
         errorLabel: "Sallittu virheprosentti:",
         bpmLabel: "BPM:",
         instrumentLabel: "Valitse soitin:",
+        fujaraKeyLabel: "Fujaran sävellaji:",
         piano: "MidiPiano",
-        flute: "D-fujara",
+        flute: "{KEY}-fujara",
         warningsOk: "✅ Kaikki sävelet sopivat fujaralle",
         warningsErr: "⚠️ Sisältää outoja säveliä",
         sourceAll: "Kaikki lähteet",
@@ -180,8 +183,8 @@ var translations = {
         sourceMelnets: "Melnets big file",
         sourceMisc: "Sekalaiset",
         sourceCheck: "Tarkistusnuotit",
-        tuningText: "Vire: D-fujara (futujara)",
-        origKeyDefault: "Alkuperäinen sävellaji: D-fujara (ei transponointia)",
+        tuningText: "Vire: {KEY}-fujara (futujara)",
+        origKeyDefault: "Alkuperäinen sävellaji: {KEY}-fujara (ei transponointia)",
         origKeyPrefix: "Alkuperäinen sävellaji: vaatisi ilman transponointia ",
         origKeySuffix: "-fujaran (transponoitu ",
         origKeySuffixEnd: " puoliaskelta)",
@@ -189,18 +192,18 @@ var translations = {
         infoTitle: "Nappien toiminnot",
         infoItems: [
             { class: "advanced-info", html: "<strong>Hae:</strong> Etsi biisin nimen, soittajan, tanssilajin tai paikan perusteella." },
-            { class: "", html: "<strong>D-fujara:</strong> Perusasteikko D–d' (D-duuri). Sormituspallot nuottien alla päällekkäin, ylin reikä ylimpänä: ● kiinni, ○ auki, ◐ puolipeitto. × ei kuulu perusasteikkoon." },
+            { class: "", html: "<strong>{KEY}-fujara:</strong> Perusasteikko {RANGE} ({KEY}-duuri). Sormituspallot nuottien alla päällekkäin, ylin reikä ylimpänä: ● kiinni, ○ auki, ◐ puolipeitto. × ei kuulu perusasteikkoon." },
             { class: "advanced-info", html: "<strong>Hae 2:</strong> Etsii kappaleita, joiden sävelistä 90% sopii fujaralle." },
             { class: "advanced-info", html: "<strong>Hae 3:</strong> Sama kuin Hae 2, mutta virheprosenttiraja säädetään liukusäätimellä." },
             { class: "", html: "<strong>Hae 4:</strong> Etsii kappaleita vaaditulla virheprosentilla ja suodattaa pois h2-säveltä korkeammat sävelet." },
             { class: "advanced-info", html: "<strong>Arvonta 🎲:</strong> Arvo täysin satunnainen kappale." },
             { class: "advanced-info", html: "<strong>Arvonta 2 🎲:</strong> Satunnainen kappale, joka sopii 100% fujaralle, pituus vähintään 5 tahtia, korkeus max d3." },
             { class: "advanced-info", html: "<strong>Arvonta 3 🎲:</strong> Satunnainen kappale \"Salli virheitä\" -säätimen mukaan, korkeus max h2." },
-            { class: "", html: "<strong>Arvonta 4:</strong> Satunnainen kappale, joka korjataan automaattisesti D-fujaralla soitettavaksi." },
-            { class: "", html: "<strong>Arvonta 5:</strong> Satunnainen kappale, joka korjataan automaattisesti D-fujaralla soitettavaksi niin, että c-sävelet muutetaan cis-säveliksi." },
-            { class: "advanced-info", html: "<strong>🤠1:</strong> Pakottaa kaikki D-fujaralle mahdottomat sävelet lähimpään mahdolliseen säveleen." },
-            { class: "advanced-info", html: "<strong>🤠2:</strong> Pakottaa kaikki D-fujaralle mahdottomat sävelet lähimpään mahdolliseen säveleen huomioiden sävelkulkuja." },
-            { class: "", html: "<strong>Korjaa sävelet / 🤠3:</strong> Sama kuin 🤠2, mutta muuttaa c-sävelet aina cis-säveliksi." },
+            { class: "", html: "<strong>Arvonta 4:</strong> Satunnainen kappale, joka korjataan automaattisesti {KEY}-fujaralla soitettavaksi." },
+            { class: "", html: "<strong>Arvonta 5:</strong> Satunnainen kappale, joka korjataan automaattisesti {KEY}-fujaralla soitettavaksi niin, että {LEADFI}." },
+            { class: "advanced-info", html: "<strong>🤠1:</strong> Pakottaa kaikki {KEY}-fujaralle mahdottomat sävelet lähimpään mahdolliseen säveleen." },
+            { class: "advanced-info", html: "<strong>🤠2:</strong> Pakottaa kaikki {KEY}-fujaralle mahdottomat sävelet lähimpään mahdolliseen säveleen huomioiden sävelkulkuja." },
+            { class: "", html: "<strong>Korjaa sävelet / 🤠3:</strong> Sama kuin 🤠2, mutta {LEADFI2}." },
             { class: "", html: "<strong>📂 / ❤️:</strong> Hallitse suosikkeja. Hakutuloksissa \"Lisää kaikki\" tallentaa koko listan kerralla." },
             { class: "advanced-info", html: "<strong>TheSession-haku:</strong> Hae suoraan TheSession.orgista." }
         ]
@@ -232,8 +235,9 @@ var translations = {
         errorLabel: "Allowed error rate:",
         bpmLabel: "BPM:",
         instrumentLabel: "Select instrument:",
+        fujaraKeyLabel: "Fujara key:",
         piano: "MidiPiano",
-        flute: "D fujara",
+        flute: "{KEY} fujara",
         warningsOk: "✅ All notes fit the fujara",
         warningsErr: "⚠️ Contains unusual notes",
         sourceAll: "All sources",
@@ -241,8 +245,8 @@ var translations = {
         sourceMelnets: "Melnets big file",
         sourceMisc: "Miscellaneous",
         sourceCheck: "Check tunes",
-        tuningText: "Tuning: D Fujara (Futujara)",
-        origKeyDefault: "Original key: D fujara (no transposition)",
+        tuningText: "Tuning: {KEY} Fujara (Futujara)",
+        origKeyDefault: "Original key: {KEY} fujara (no transposition)",
         origKeyPrefix: "Original key: would require a ",
         origKeySuffix: " fujara without transposition (transposed ",
         origKeySuffixEnd: " semitones)",
@@ -250,18 +254,18 @@ var translations = {
         infoTitle: "Button Functions",
         infoItems: [
             { class: "advanced-info", html: "<strong>Search:</strong> Search by tune name, player, dance type, or origin." },
-            { class: "", html: "<strong>D fujara:</strong> Basic scale D–d' (D major). Fingering dots stacked below the notes, top hole on top: ● closed, ○ open, ◐ half-hole. × is outside the basic scale." },
+            { class: "", html: "<strong>{KEY} fujara:</strong> Basic scale {RANGE} ({KEY} major). Fingering dots stacked below the notes, top hole on top: ● closed, ○ open, ◐ half-hole. × is outside the basic scale." },
             { class: "advanced-info", html: "<strong>Search 2:</strong> Finds tunes where 90% of notes fit the fujara." },
             { class: "advanced-info", html: "<strong>Search 3:</strong> Same as Search 2, but the error rate limit is set by the slider." },
             { class: "", html: "<strong>Search 4:</strong> Finds tunes with the required error rate and filters out notes higher than b2." },
             { class: "advanced-info", html: "<strong>Random 🎲:</strong> Pick a completely random tune." },
             { class: "advanced-info", html: "<strong>Random 2 🎲:</strong> Random tune fitting the flute 100%, min 5 measures, max height d3." },
             { class: "advanced-info", html: "<strong>Random 3 🎲:</strong> Random tune based on the \"allow errors\" slider, max height b2." },
-            { class: "", html: "<strong>Random 4:</strong> Random tune automatically fixed for D fujara." },
-            { class: "", html: "<strong>Random 5:</strong> Random tune automatically fixed for D fujara with c notes changed to c#." },
+            { class: "", html: "<strong>Random 4:</strong> Random tune automatically fixed for {KEY} fujara." },
+            { class: "", html: "<strong>Random 5:</strong> Random tune automatically fixed for {KEY} fujara with {LEADEN}." },
             { class: "advanced-info", html: "<strong>🤠1:</strong> Forces all impossible notes to the nearest available note." },
             { class: "advanced-info", html: "<strong>🤠2:</strong> Forces all impossible notes to the nearest available note taking melody direction into account." },
-            { class: "", html: "<strong>Fix notes / 🤠3:</strong> Same as 🤠2, but always converts c notes to c#." },
+            { class: "", html: "<strong>Fix notes / 🤠3:</strong> Same as 🤠2, but always converts {LEADEN2}." },
             { class: "", html: "<strong>📂 / ❤️:</strong> Manage favorites. In search results, \"Add all\" saves the entire list at once." },
             { class: "advanced-info", html: "<strong>TheSession Search:</strong> Search directly from TheSession.org." }
         ]
@@ -278,6 +282,26 @@ if (langToggleBtn) {
         langToggleBtn.title = (currentLang === 'fi') ? 'Switch to English' : 'Vaihda suomeksi';
         updateLanguageTexts();
     };
+}
+
+// Täyttää käännöstekstien {KEY}/{RANGE}/{LEAD*} -paikkamerkit
+// valitun sävellajin mukaan.
+function fillFujaraText(text) {
+    var ranges = { 'C': "C–c'", 'D': "D–d'", 'G': "G–g'", 'A': "A–a'" };
+    var leadFi = { 'C': 'b-sävelet muutetaan h-säveliksi', 'D': 'c-sävelet muutetaan cis-säveliksi',
+                   'G': 'f-sävelet muutetaan fis-säveliksi', 'A': 'g-sävelet muutetaan gis-säveliksi' };
+    var leadFi2 = { 'C': 'muuttaa b-sävelet aina h-säveliksi', 'D': 'muuttaa c-sävelet aina cis-säveliksi',
+                    'G': 'muuttaa f-sävelet aina fis-säveliksi', 'A': 'muuttaa g-sävelet aina gis-säveliksi' };
+    var leadEn = { 'C': 'Bb notes changed to B', 'D': 'c notes changed to c#',
+                   'G': 'f notes changed to f#', 'A': 'g notes changed to g#' };
+    var leadEn2 = { 'C': 'Bb notes to B', 'D': 'c notes to c#',
+                    'G': 'f notes to f#', 'A': 'g notes to g#' };
+    return text.replace(/\{KEY\}/g, FUJARA_KEY_NAME)
+               .replace(/\{RANGE\}/g, ranges[FUJARA_KEY_NAME])
+               .replace(/\{LEADFI2\}/g, leadFi2[FUJARA_KEY_NAME])
+               .replace(/\{LEADFI\}/g, leadFi[FUJARA_KEY_NAME])
+               .replace(/\{LEADEN2\}/g, leadEn2[FUJARA_KEY_NAME])
+               .replace(/\{LEADEN\}/g, leadEn[FUJARA_KEY_NAME]);
 }
 
 function updateLanguageTexts() {
@@ -361,8 +385,11 @@ function updateLanguageTexts() {
     var instSelect = document.getElementById('instrumentSelect');
     if (instSelect) {
         instSelect.options[0].text = t.piano;
-        instSelect.options[1].text = t.flute;
+        instSelect.options[1].text = fillFujaraText(t.flute);
     }
+
+    var fujaraKeyLabel = document.getElementById('fujaraKeyLabel');
+    if (fujaraKeyLabel) fujaraKeyLabel.innerText = t.fujaraKeyLabel;
 
     // Varoitustekstit (päivitetään nykyisen tilan mukaan)
     var warningDiv = document.getElementById('warnings');
@@ -377,7 +404,7 @@ function updateLanguageTexts() {
     // --- VIREEN JA ALKUPERÄISEN SÄVELLAJIN PÄIVITYS ---
     var tuningGroup = document.querySelector('.controls strong');
     if (tuningGroup && (tuningGroup.innerText.includes("Vire") || tuningGroup.innerText.includes("Tuning"))) {
-        tuningGroup.innerText = t.tuningText;
+        tuningGroup.innerText = fillFujaraText(t.tuningText);
     }
 
     var originalKeyDisplay = document.getElementById('originalKeyDisplay');
@@ -388,7 +415,7 @@ function updateLanguageTexts() {
             var fujaraKey = getOriginalFujaraKey();
             originalKeyDisplay.innerText = t.origKeyPrefix + fujaraKey + t.origKeySuffix + transStr + t.origKeySuffixEnd;
         } else {
-            originalKeyDisplay.innerText = t.origKeyDefault;
+            originalKeyDisplay.innerText = fillFujaraText(t.origKeyDefault);
         }
     }
 
@@ -406,7 +433,7 @@ function updateLanguageTexts() {
                 var li = document.createElement('li');
                 li.style.marginBottom = "8px";
                 if (item.class) li.className = item.class;
-                li.innerHTML = item.html;
+                li.innerHTML = fillFujaraText(item.html);
                 ul.appendChild(li);
             });
         }
@@ -678,7 +705,7 @@ function processAbc() {
             var transStr = trans > 0 ? "+" + trans : trans;
             originalKeyDisplay.innerText = t.origKeyPrefix + fujaraKey + t.origKeySuffix + transStr + t.origKeySuffixEnd;
         } else {
-            originalKeyDisplay.innerText = t.origKeyDefault;
+            originalKeyDisplay.innerText = fillFujaraText(t.origKeyDefault);
         }
     }
 
@@ -841,7 +868,9 @@ function replaceTransposedNotesSmart(conditionFn, shiftFn) {
 }
 
 // Pikakorjaukset fujaran perusasteikon ulkopuolisille sävelille.
-// pitchClass on sävelluokka suhteessa D:hen: c = 10, f = 3, g# = 6.
+// pitchClass on sävelluokka suhteessa perussäveleen: johtosävelen
+// alapuolinen = 10, molliterssi = 3, ylinouseva kvartti = 6.
+// Nappien tekstit päivittyvät sävellajin mukaan (updateQuickFixLabels).
 const btnCtoCsharp = document.getElementById('fixCtoCsharp');
 if (btnCtoCsharp) {
     btnCtoCsharp.onclick = function() {
@@ -871,6 +900,56 @@ if (btnGsharpToG) {
         );
     };
 }
+
+// --- FUJARAN SÄVELLAAJIN VAIHTO (C / D / G / A, oletus D) ---
+var FUJARA_SCALE_ABC = {
+    'C': "X:1\nT:C-fujaran perusasteikko\nL:1/4\nM:4/4\nZ:www.janneojajarvi.com\nK:C\nC D E F | G A B c | d e f g | a b c'4 | c' b a g | f e d c | B A G F | E D C4 |]",
+    'D': "X:1\nT:D-fujaran perusasteikko\nL:1/4\nM:4/4\nZ:www.janneojajarvi.com\nK:D\nD E F G | A B c d | e f g a | b c' d'4 | d' c' b a | g f e d | c B A G | F E D4 |]",
+    'G': "X:1\nT:G-fujaran perusasteikko\nL:1/4\nM:4/4\nZ:www.janneojajarvi.com\nK:G\nG A B c | d e f g | a b c' d' | e' f' g'4 | g' f' e' d' | c' b a g | f e d c | B A G4 |]",
+    'A': "X:1\nT:A-fujaran perusasteikko\nL:1/4\nM:4/4\nZ:www.janneojajarvi.com\nK:A\nA B c d | e f g a | b c' d' e' | f' g' a'4 | a' g' f' e' | d' c' b a | g f e d | c B A4 |]"
+};
+var FUJARA_QUICK_FIX_LABELS = {
+    'C': ['Bb \u2794 B', 'Eb \u2794 E', 'F# \u2794 F'],
+    'D': ['C \u2794 C#', 'F \u2794 F#', 'G# \u2794 G'],
+    'G': ['F \u2794 F#', 'Bb \u2794 B', 'C# \u2794 C'],
+    'A': ['G \u2794 G#', 'C \u2794 C#', 'D# \u2794 D']
+};
+
+function updateQuickFixLabels() {
+    var labels = FUJARA_QUICK_FIX_LABELS[FUJARA_KEY_NAME];
+    var ids = ['fixCtoCsharp', 'fixFtoFsharp', 'fixGsharpToG'];
+    ids.forEach(function(id, i) {
+        var btn = document.getElementById(id);
+        if (btn) btn.innerText = labels[i];
+    });
+}
+
+function setFujaraKey(keyName) {
+    if (!FUJARA_KEYS.hasOwnProperty(keyName)) return;
+    FUJARA_KEY_NAME = keyName;
+    FUJARA_BASE_PITCH = FUJARA_KEYS[keyName];
+    updateQuickFixLabels();
+    var abcInputEl = document.getElementById('abcInput');
+    if (abcInputEl) {
+        if (/perusasteikko/i.test(abcInputEl.value)) {
+            // Aloitusesimerkki vaihdetaan uuden sävellajin asteikkoon.
+            abcInputEl.value = FUJARA_SCALE_ABC[keyName];
+            window.currentOctave = 0;
+            window.currentTranspose = 0;
+        } else {
+            // Nykyinen kappale sovitetaan uudelleen uuteen sävellajiin.
+            autoTransposeFromKey(abcInputEl.value);
+        }
+    }
+    processAbc();
+}
+
+var fujaraKeySelect = document.getElementById('fujaraKeySelect');
+if (fujaraKeySelect) {
+    fujaraKeySelect.value = FUJARA_KEY_NAME;
+    fujaraKeySelect.onchange = function() { setFujaraKey(fujaraKeySelect.value); };
+}
+updateQuickFixLabels();
 
 document.getElementById('randomStrictLimitedBtn').onclick = function() {
     hideUndo();
