@@ -37,7 +37,9 @@ async function loadGistData() {
     var urls = [
         { type: "Tarkistusnuotit", url: "tarkistusnuotit9.js" },
         { type: "Tarkistusnuotit", url: "korjaustsekki3.js" },
-        { type: "Tarkistusnuotit", url: "richardrobinsonbook.js" },
+        { type: "Tarkistusnuotit", url: "richardrobinsonbook1.js" },
+        { type: "Tarkistusnuotit", url: "richardrobinsonbook2.js" },
+        { type: "Tarkistusnuotit", url: "richardrobinsonbook3.js" },
         { type: "Tarkistusnuotit", url: "FinnishTunes.js" },
         { type: "Tarkistusnuotit", url: "sekalaista01.js" },
         { type: "Sessionsetit", url: "sessionSet01.js" },
@@ -79,7 +81,6 @@ async function loadGistData() {
         { type: "Sekalaiset", url: "dansk2.js" },
         { type: "Sekalaiset", url: "dansk3.js" },
         { type: "Sekalaiset", url: "nordbeck.js" },
-        { type: "Sekalaiset", url: "richardrobinsonbook.js" },
         { type: "Sekalaiset", url: "abctransposer1.js" },
         { type: "Sekalaiset", url: "own.js" }
     ];
