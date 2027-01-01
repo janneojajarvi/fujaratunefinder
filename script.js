@@ -79,10 +79,10 @@ async function loadGistData() {
         { type: "Melnets", url: "melnets_part6.js" },
         { type: "Melnets", url: "melnets_part7.js" },
         { type: "Melnets", url: "melnets_part8.js" },
-		{ type: "Sekalaiset", url: "folkwikiSet1.js" },
-		{ type: "Sekalaiset", url: "folkwikiSet2.js" },
-		{ type: "Sekalaiset", url: "folkwikiSet3.js" },
-		{ type: "Sekalaiset", url: "folkwikiExtra.js" },
+		{ type: "Folkwikisetit", url: "folkwikiSet1.js" },
+		{ type: "Folkwikisetit", url: "folkwikiSet2.js" },
+		{ type: "Folkwikisetit", url: "folkwikiSet3.js" },
+		{ type: "Folkwikisetit", url: "folkwikiExtra.js" },
         { type: "Sekalaiset", url: "FinnishTunes2.js" },
 		 { type: "Sekalaiset", url: "alkubiisi.js" },
         { type: "Sekalaiset", url: "swedish2.js" },
@@ -92,7 +92,11 @@ async function loadGistData() {
         { type: "Sekalaiset", url: "dansk3.js" },
         { type: "Sekalaiset", url: "nordbeck.js" },
         { type: "Sekalaiset", url: "abctransposer1.js" },
-        { type: "Sekalaiset", url: "own.js" }
+        { type: "Sekalaiset", url: "own.js" },
+        { type: "FsFolkdiktningit", url: "fsfolkdiktning01.js" },
+        { type: "FsFolkdiktningit", url: "fsfolkdiktning02.js" },
+        { type: "VPS", url: "esavelmat_kansantanssit.js" },
+        { type: "KJS", url: "esavelmat_kjs.js" }
     ];
 
     for (var i = 0; i < urls.length; i++) {  
@@ -331,11 +335,13 @@ function updateLanguageTexts() {
 
     var sourceFilter = document.getElementById('sourceFilter');
     if (sourceFilter) {
-        sourceFilter.options[0].text = t.sourceAll;
-        sourceFilter.options[1].text = t.sourceSets;
-        sourceFilter.options[2].text = t.sourceMelnets;
-        sourceFilter.options[3].text = t.sourceMisc;
-        sourceFilter.options[4].text = t.sourceCheck;
+        var sourceTexts = { 'Kaikki': t.sourceAll, 'Sessionsetit': t.sourceSets,
+                            'Melnets': t.sourceMelnets, 'Sekalaiset': t.sourceMisc,
+                            'Tarkistusnuotit': t.sourceCheck };
+        for (var oi = 0; oi < sourceFilter.options.length; oi++) {
+            var opt = sourceFilter.options[oi];
+            if (sourceTexts[opt.value]) opt.text = sourceTexts[opt.value];
+        }
     }
 
 // Copyright: Janne Ojajärvi www.janneojajarvi.com

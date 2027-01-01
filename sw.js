@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fujaratunefinder-v4';
+const CACHE_NAME = 'fujaratunefinder-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -27,6 +27,10 @@ const ASSETS = [
 './folkwikiSet2.js',
  './folkwikiSet3.js',
 './folkwikiExtra.js',
+'./fsfolkdiktning01.js',
+'./fsfolkdiktning02.js',
+'./esavelmat_kansantanssit.js',
+'./esavelmat_kjs.js',
   
   
   
