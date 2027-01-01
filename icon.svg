@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="72" fill="#f3e7d3"/>
+  <rect x="18" y="18" width="476" height="476" rx="58" fill="none" stroke="#6b4a2b" stroke-width="10"/>
+  <!-- long fujara tube -->
+  <rect x="238" y="118" width="36" height="300" rx="16" fill="#8a5a33"/>
+  <rect x="238" y="118" width="12" height="300" rx="6" fill="#a9743f"/>
+  <!-- air pipe -->
+  <path d="M256 132 C 330 96, 386 104, 420 66" fill="none" stroke="#6b4a2b" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="424" cy="62" r="15" fill="#6b4a2b"/>
+  <!-- three finger holes -->
+  <circle cx="256" cy="322" r="13" fill="#2e1d10"/>
+  <circle cx="256" cy="364" r="13" fill="#2e1d10"/>
+  <circle cx="256" cy="406" r="13" fill="#f3e7d3" stroke="#2e1d10" stroke-width="5"/>
+  <text x="256" y="82" text-anchor="middle" font-family="Georgia, serif" font-size="54" font-weight="bold" fill="#3d2812">FUJARA</text>
+  <text x="256" y="472" text-anchor="middle" font-family="Georgia, serif" font-size="37" font-weight="bold" letter-spacing="3" fill="#3d2812">TUNE FINDER</text>
+</svg>
