@@ -234,8 +234,7 @@ body.simple-mode .advanced-info {
     display: none !important;
 }
 
-/* Fujaran sormitusmerkit (●●○) nuottien alla */
+/* Fujaran sormituspallot päällekkäin nuottien alla */
 .abcjs-lyrics {
     font-size: 11px;
-    letter-spacing: -1px;
 }

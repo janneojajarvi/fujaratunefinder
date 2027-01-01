@@ -7,20 +7,28 @@ window.currentTranspose = 0;
 //   D E F# G A B c# d e f# g a b c# d'
 // Askel (step) 0 = D (ABC-nuoteissa D), 12 = d ja 24 = d'.
 // Luvut ovat puolisävelaskeleita perussävelestä.
-// Puolipeittoja (half-holing) ei lasketa perusasteikkoon kuuluviksi.
+// Sormitukset perustuvat Clint Gossin G-fujarakaavioon
+// (Pavol Smutney- ja Dusan Holik -versiot, fujara.sk), transponoituna D:hen.
+// Nadishanan omaa kaaviota ei ole julkaistu verkossa.
 // Myöhemmin muita sävellajeja lisättäessä perussävel ja nimi vaihdetaan
 // näistä kahdesta vakiosta; asteikon askeleet, sormitukset ja
 // transponointikohteet on määritelty suhteessa perussäveleen.
 var FUJARA_KEY_NAME = 'D';
 var FUJARA_BASE_PITCH = 2; // D = 2 puolisävelaskelta C:stä
 var fujaraScaleSteps = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23, 24];
-// Sormitus ylhäältä alas: ● = aukko kiinni, ○ = aukko auki.
-// Avaamisjärjestys on alin aukko ensin: ●●● -> ●●○ -> ●○○ -> ○○○.
+// Sormitus ylhäältä alas: ● = aukko kiinni, ○ = aukko auki,
+// ◐ = puolipeitto (half-holing). Nuottien alla pallot näytetään
+// päällekkäin samassa järjestyksessä kuin reiät soittimessa.
+// g-sävelelle on valmistajasta riippuen myös vaihtoehto ○●●
+// (Smutney); tässä käytetään Holik-version sormitusta ○○○.
+// Askeleet 13 (d#) ja 22 (c) ovat asteikon ulkopuolisia
+// kromaattisia säveliä, joille kaaviossa on vaikeampi sormitus.
 var fujaraFingerings = {
-    0: '●●●', 2: '●●○', 4: '●○○', 5: '○○○',
-    7: '●●●', 9: '●●○', 11: '●○○', 12: '●●●',
-    14: '●●○', 16: '●○○', 17: '○○○', 19: '●●●',
-    21: '●●○', 23: '●○○', 24: '●●●'
+    0: '●●●', 2: '●●○', 4: '●○○', 5: '○●○',
+    7: '◐●●', 9: '●●○', 11: '●○○', 12: '◐●●',
+    13: '○○●',
+    14: '●●○', 16: '◐●●', 17: '○○○', 19: '●◐●',
+    21: '○○○', 22: '●●○', 23: '●○○', 24: '◐●●'
 };
 var allowedNotes = fujaraScaleSteps.slice();
 
@@ -181,7 +189,7 @@ var translations = {
         infoTitle: "Nappien toiminnot",
         infoItems: [
             { class: "advanced-info", html: "<strong>Hae:</strong> Etsi biisin nimen, soittajan, tanssilajin tai paikan perusteella." },
-            { class: "", html: "<strong>D-fujara:</strong> Perusasteikko D–d' (D-duuri). Sormitus nuottien alla ylhäältä alas: ●●● kaikki kiinni, ●●○, ●○○, ○○○ kaikki auki. × ei kuulu perusasteikkoon." },
+            { class: "", html: "<strong>D-fujara:</strong> Perusasteikko D–d' (D-duuri). Sormituspallot nuottien alla päällekkäin, ylin reikä ylimpänä: ● kiinni, ○ auki, ◐ puolipeitto. × ei kuulu perusasteikkoon." },
             { class: "advanced-info", html: "<strong>Hae 2:</strong> Etsii kappaleita, joiden sävelistä 90% sopii fujaralle." },
             { class: "advanced-info", html: "<strong>Hae 3:</strong> Sama kuin Hae 2, mutta virheprosenttiraja säädetään liukusäätimellä." },
             { class: "", html: "<strong>Hae 4:</strong> Etsii kappaleita vaaditulla virheprosentilla ja suodattaa pois h2-säveltä korkeammat sävelet." },
@@ -242,7 +250,7 @@ var translations = {
         infoTitle: "Button Functions",
         infoItems: [
             { class: "advanced-info", html: "<strong>Search:</strong> Search by tune name, player, dance type, or origin." },
-            { class: "", html: "<strong>D fujara:</strong> Basic scale D–d' (D major). Fingering below the notes, top to bottom: ●●● all closed, ●●○, ●○○, ○○○ all open. × is outside the basic scale." },
+            { class: "", html: "<strong>D fujara:</strong> Basic scale D–d' (D major). Fingering dots stacked below the notes, top hole on top: ● closed, ○ open, ◐ half-hole. × is outside the basic scale." },
             { class: "advanced-info", html: "<strong>Search 2:</strong> Finds tunes where 90% of notes fit the fujara." },
             { class: "advanced-info", html: "<strong>Search 3:</strong> Same as Search 2, but the error rate limit is set by the slider." },
             { class: "", html: "<strong>Search 4:</strong> Finds tunes with the required error rate and filters out notes higher than b2." },
@@ -600,7 +608,7 @@ function processAbc() {
             continue;
         }
 
-        var wLine = "w:";  
+        var wLines = ["w:", "w:", "w:"];  
         var foundNotes = false;  
         var noteRegex = /([|])|([\^_=]?)([A-Ga-g])([,']*)([0-9\/]*)/g;  
         var match;  
@@ -640,13 +648,15 @@ function processAbc() {
             }  
               
             var step = v + (window.currentOctave * 12) + window.currentTranspose - baseShift;
-            var sym = fujaraFingerings[step] || "×";
+            var sym = fujaraFingerings[step] || "×××";
 
-            if (sym === "×") hasErrors = true;  
-            wLine += " " + sym;  
+            if (allowedNotes.indexOf(step) === -1) hasErrors = true;
+            for (var h = 0; h < 3; h++) {
+                wLines[h] += " " + sym.charAt(h);
+            }
         }  
         finalAbc += line + "\n";  
-        if (foundNotes) finalAbc += wLine + "\n";  
+        if (foundNotes) finalAbc += wLines.join("\n") + "\n";  
     }  
 
     if (!finalAbc.includes("Q:")) {

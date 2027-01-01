@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fujaratunefinder-v1';
+const CACHE_NAME = 'fujaratunefinder-v2';
 const ASSETS = [
   './',
   './index.html',

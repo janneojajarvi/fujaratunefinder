@@ -8,17 +8,31 @@ ja samat nuottiaineistot.
 
 ## Asteikko
 
-Perusasteikko on D-duuri kahdessa oktaavissa, ilman puolipeittoja
-(half-holing):
+Perusasteikko on D-duuri kahdessa oktaavissa:
 
 ```
 D E F# G A B c# d e f# g a b c# d'
 ```
 
-Nuottien alla näytetään sormitus ylhäältä alas:
-●●● kaikki aukot kiinni, ●●○, ●○○, ○○○ kaikki auki.
-Avaamisjärjestys on alin aukko ensin. × tarkoittaa säveltä, joka ei kuulu
-perusasteikkoon.
+Sormitukset perustuvat Clint Gossin G-fujarakaavioon (Pavol Smutney- ja
+Dusan Holik -versiot, https://www.fujara.sk/play/fingering_clint.htm),
+transponoituna D:hen. Nadishanan omaa sormituskaaviota ei ole julkaistu
+verkossa; kaaviot kuuluvat futujara-setin sisältöön.
+
+Nuottien alla sormituspallot näytetään päällekkäin samassa järjestyksessä
+kuin reiät soittimessa, ylin reikä ylimpänä: ● kiinni, ○ auki,
+◐ puolipeitto (half-holing). Sormitukset ylhäältä alas luettuna:
+
+```
+D ●●●   E ●●○   F# ●○○   G ○●○   A ◐●●   B ●●○   c# ●○○   d ◐●●
+e ●●○   f# ◐●●   g ○○○   a ●◐●   b ○○○   c#' ●○○   d' ◐●●
+```
+
+g-sävelelle on valmistajasta riippuen myös vaihtoehto ○●● (Smutney);
+tässä käytetään Holik-version sormitusta ○○○. Asteikon ulkopuolisille
+kromaattisille sävelille d# (○○●) ja c (●●○) näytetään kaavion
+vaikeampi sormitus, mutta ne lasketaan edelleen asteikkoon
+kuulumattomiksi. × tarkoittaa säveltä, jolle ei ole sormitusta.
 
 Haku transponoi kappaleet ensisijaisesti moodeihin, jotka sopivat täsmälleen
 D-duuriasteikkoon (D-duuri, A-miksolyydinen, E-doorinen, H-molli, G-lyydinen,
